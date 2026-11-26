@@ -1,55 +1,24 @@
-
 import type { Product } from "@/Core/interfaces";
+import { formatPrice } from "@/Core/interfaces";
 
 type Props = {
     product: Product;
 };
 
 export default function ProductCard({ product }: Props) {
-
-    const isOutOfStock = product.stock === 0;
-
-    return (
-        <div className="product-card">
-
-            <img
-                src={product.image}
-                alt={product.name}
-            />
-
-            <div className="product-body">
-
-                <span className="product-category">
-                    {product.category}
-                </span>
-
-                <h3>{product.name}</h3>
-
-                <p className="product-price">
-                    {product.price.toLocaleString("vi-VN")} đ
-                </p>
-
-                {isOutOfStock ? (
-                    <span className="stock-out">
-                        Hết hàng
-                    </span>
-                ) : (
-                    <span className="stock-available">
-                        Còn {product.stock} sản phẩm
-                    </span>
-                )}
-
-                <button
-                    className="btn"
-                    disabled={isOutOfStock}
-                >
-                    {isOutOfStock
-                        ? "Hết hàng"
-                        : "Thêm vào giỏ"}
-                </button>
-
-            </div>
-
-        </div>
-    );
+  const outOfStock = product.stock === 0;
+  return (
+    <div className="product-card">
+      <img src={product.image} alt={product.name} />
+      <div className="product-body">
+        <span className="product-category">{product.category}</span>
+        <h3>{product.name}</h3>
+        <p className="product-price">{formatPrice(product.price)}</p>
+        {outOfStock && <span className="badge-out">Hết hàng</span>}
+        <button className="btn" disabled={outOfStock}>
+          Thêm vào giỏ
+        </button>
+      </div>
+    </div>
+  );
 }

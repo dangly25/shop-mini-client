@@ -9,8 +9,8 @@
     "skipLibCheck": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@core": ["./src/Core/*"],
-      "@components": ["./src/components/*"],
+      "@core/*": ["./src/Core/*"],
+      "@components/*": ["./src/components/*"],
     },
 
     /* Bundler mode */
