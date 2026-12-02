@@ -1,19 +1,33 @@
-export default function Header() {
-    return (
+
+type Props = {
+  cartCount: number;
+  onCartClick: () => void;
+};
+
+export default function Header({ cartCount, onCartClick }: Props) {
+  return (
     <header className="header">
-        <div className="container header-inner">
+      <div className="container header-inner">
         <a href="/" className="logo">
-            Shop<span>Đăng Ly My</span>
+          Đăng Ly My
+          <span>COSPLAY STORE</span>
         </a>
+
         <nav className="nav">
-            <a href="/">Trang chủ</a>
-            <a href="/products">Sản phẩm</a>
-            <a href="/about">Giới thiệu</a>
+          <a href="/">Trang chủ</a>
+          <a href="#products">Bộ sưu tập</a>
+          <a href="#products">Sản phẩm</a>
+          <a href="#about">Về chúng tôi</a>
         </nav>
-        <a href="/cart" className="cart-link">
-            🛒 Giỏ hàng (0)
-        </a>
-        </div>
+
+        <button
+          type="button"
+          className="cart-link"
+          onClick={onCartClick}
+        >
+          ♡ Giỏ hàng ({cartCount})
+        </button>
+      </div>
     </header>
-    );
+  );
 }

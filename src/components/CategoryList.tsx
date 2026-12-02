@@ -1,9 +1,9 @@
 
-import { products } from "../../Core/data/products";
+import { products } from "../Core/data/products";
 
 import { KeyValueDropdown } from "@/Core/BaseModel";
 
-import GenericList from "../common/GenericList";
+import GenericList from "./common/GenericList";
 
 export default function CategoryList() {
 

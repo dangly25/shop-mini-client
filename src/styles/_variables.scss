@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+:root {
+  --color-background: #fff9fa;
+  --color-primary: #f5dce5;
+  --color-secondary: #fceef2;
+  --color-accent: #d98fa8;
+  --color-accent-dark: #9e4466;
+  --color-text: #352b32;
+  --color-muted: #63565e;
+  --color-white: #ffffff;
+  --color-border: #f1e5e9;
+  --font-body: "DM Sans", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --shadow-soft: 0 8px 30px rgba(117, 74, 91, 0.07);
+  --shadow-hover: 0 14px 35px rgba(117, 74, 91, 0.13);
+}

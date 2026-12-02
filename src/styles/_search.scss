@@ -1,0 +1,56 @@
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #ffffff;
+
+  input,
+  select {
+    min-width: 0;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    outline: none;
+    background: #fffafb;
+    color: var(--color-text);
+    font-size: 12.5px;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: var(--color-accent-dark);
+    }
+  }
+
+  input {
+    width: 100%;
+    padding-left: 42px;
+
+    &::placeholder {
+      color: #786971;
+    }
+  }
+
+  select {
+    min-width: 190px;
+    cursor: pointer;
+  }
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  color: var(--color-accent-dark);
+  transform: translateY(-50%);
+  pointer-events: none;
+}

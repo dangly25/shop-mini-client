@@ -1,0 +1,73 @@
+.banner {
+  position: relative;
+  min-height: 430px;
+  margin: 30px auto 65px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(48, 30, 39, 0.78) 0%,
+      rgba(48, 30, 39, 0.45) 48%,
+      rgba(48, 30, 39, 0.08) 100%
+    ),
+    url("../Core/uploads/banner.png")
+      center 35% / cover no-repeat;
+  color: #ffffff;
+
+  h1 {
+    max-width: 600px;
+    margin-bottom: 18px;
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 450px;
+    margin-bottom: 28px;
+    color: #f7ecf0;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 100%);
+  padding: 55px 65px;
+}
+
+.banner-label {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #fbe2eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 27px;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #4f313e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: 0.25s;
+
+  &:hover {
+    border-color: var(--color-accent-dark);
+    background: var(--color-accent-dark);
+    color: #ffffff;
+  }
+}

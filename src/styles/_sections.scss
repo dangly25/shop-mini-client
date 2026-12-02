@@ -1,0 +1,142 @@
+.section-heading {
+  margin-bottom: 30px;
+  text-align: center;
+
+  h2 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: 8px;
+    color: var(--color-muted);
+    font-size: 13.5px;
+  }
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-accent-dark);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+/* CATEGORY */
+
+.category-section {
+  margin-bottom: 70px;
+}
+
+.category-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.category-item {
+  padding: 11px 23px;
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  background: #ffffff;
+  color: #4e4149;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: 0.25s;
+
+  &:hover,
+  &.active {
+    border-color: var(--color-accent-dark);
+    background: var(--color-accent-dark);
+    color: #ffffff;
+  }
+}
+
+/* COLLECTION */
+
+.collection-section {
+  padding: 65px 0 80px;
+  background: #fff2f5;
+}
+
+.collection-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+
+  h2 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: 8px;
+    color: var(--color-muted);
+    font-size: 13.5px;
+  }
+}
+
+.collection-decoration {
+  padding-right: 35px;
+  color: #e4b5c5;
+  font-family: var(--font-heading);
+  font-size: 75px;
+}
+
+/* BRAND STORY */
+
+.brand-story {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 85px 20px;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 18px;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 600;
+  }
+
+  p {
+    color: var(--color-muted);
+    font-size: 13.5px;
+    line-height: 2;
+  }
+}
+
+.brand-story-content {
+  max-width: 650px;
+}
+
+.brand-story-decoration {
+  position: absolute;
+  top: 40px;
+  right: 15%;
+  color: #e4b5c5;
+  font-size: 55px;
+}
+
+.story-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--color-accent-dark);
+  color: var(--color-accent-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+
+  span {
+    margin-left: 8px;
+  }
+}
