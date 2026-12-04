@@ -1,37 +1,33 @@
-
-import { products } from "../data/products";
 import type { Product } from "../Models/products";
 
-import {
-    SuccessResult,
-    NotFoundResult
-} from "../BaseModel";
+/**
+ * Đường dẫn tới file JSON tĩnh trong thư mục public (đóng vai trò API giả ở Lab 4).
+ */
+const DATA_URL = "/public/data/products.json";
 
+/**
+ * Service chịu trách nhiệm giao tiếp và lấy dữ liệu sản phẩm từ nguồn dữ liệu.
+ */
 export class ProductService {
+	/**
+	 * Gọi fetch để lấy toàn bộ danh sách sản phẩm từ file JSON.
+	 * fetch là hàm bất đồng bộ, kiểu trả về là Promise, cần async,await
+	 */
+	static async getProducts(): Promise<Product[]> {
+		const res = await fetch(DATA_URL);
+		if (!res.ok) {
+			throw new Error(
+				`không tải được danh sách sản phẩm (mã lỗi ${res.status})`,
+			);
+		}
+		return res.json() as Promise<Product[]>;
+	}
 
-    // Lấy toàn bộ sản phẩm
-    static getAll() {
-        return new SuccessResult<Product[]>(
-            "Lấy danh sách sản phẩm thành công",
-            products
-        );
-    }
-
-    // Lấy sản phẩm theo ID
-    static getById(id: number) {
-        const product = products.find(
-            (item) => item.id === id
-        );
-
-        if (!product) {
-            return new NotFoundResult<Product>(
-                "Không tìm thấy sản phẩm"
-            );
-        }
-
-        return new SuccessResult<Product>(
-            "Lấy thông tin sản phẩm thành công",
-            product
-        );
-    }
+	/**
+	 * Tìm và trả về thông tin chi tiết một sản phẩm theo ID.
+	 */
+	static async getProductById(id: number): Promise<Product | undefined> {
+		const products = await this.getProducts();
+		return products.find((item) => item.id === id);
+	}
 }

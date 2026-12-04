@@ -1,56 +1,53 @@
-
-import type { Product } from "@/Core/interfaces";
-import { formatPrice } from "@/Core/interfaces";
+import { Link } from "react-router";
+import type { Product } from "../../Core/Models/products";
+import { formatPrice } from "../../Core/utils/format";
+import { useCart } from "../../hooks/useCart";
 
 type Props = {
-  product: Product;
-  onAdd: (product: Product) => void;
+	product: Product;
 };
 
-export default function ProductCard({ product, onAdd }: Props) {
-  const outOfStock = product.stock === 0;
+/**
+ * Thẻ hiển thị thông tin tóm tắt của một sản phẩm, cho phép xem chi tiết và thêm trực tiếp vào giỏ hàng.
+ */
+export default function ProductCard({ product }: Props) {
+	const { add } = useCart();
+	const outOfStock = product.stock === 0;
 
-  return (
-    <article className="product-card">
-      <div className="product-image-wrapper">
-        <img
-          src={product.image}
-          alt={product.name}
-          loading="lazy"
-        />
+	return (
+		<article className="product-card">
+			<Link
+				to={`/products/${product.id}`}
+				className="product-image-wrapper"
+			>
+				<img src={product.image} alt={product.name} loading="lazy" />
 
-        <span className="product-image-label">
-          COSPLAY COLLECTION
-        </span>
-      </div>
+				<span className="product-image-label">COSPLAY COLLECTION</span>
+			</Link>
 
-      <div className="product-body">
-        <span className="product-category">
-          {product.category}
-        </span>
+			<div className="product-body">
+				<span className="product-category">{product.category}</span>
 
-        <h3>{product.name}</h3>
+				<Link to={`/products/${product.id}`}>
+					<h3>{product.name}</h3>
+				</Link>
 
-        <p className="product-price">
-          {formatPrice(product.price)}
-        </p>
+				<p className="product-price">{formatPrice(product.price)}</p>
 
-        {outOfStock ? (
-          <span className="badge-out">Hiện đã hết hàng</span>
-        ) : (
-          <span className="product-stock">
-            ● Còn hàng
-          </span>
-        )}
+				{outOfStock ? (
+					<span className="badge-out">Hiện đã hết hàng</span>
+				) : (
+					<span className="product-stock">● Còn hàng</span>
+				)}
 
-        <button
-          className="btn"
-          disabled={outOfStock}
-          onClick={() => onAdd(product)}
-        >
-          {outOfStock ? "TẠM HẾT HÀNG" : "THÊM VÀO GIỎ HÀNG"}
-        </button>
-      </div>
-    </article>
-  );
+				<button
+					className="btn"
+					disabled={outOfStock}
+					onClick={() => add(product)}
+				>
+					{outOfStock ? "TẠM HẾT HÀNG" : "THÊM VÀO GIỎ HÀNG"}
+				</button>
+			</div>
+		</article>
+	);
 }

@@ -1,14 +1,19 @@
-
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import App from "./App";
+import { BrowserRouter } from "react-router";
+import { CartProvider } from "./context/CartContext";
 import "./index.css";
+import App from "./App";
 
-createRoot(
-    document.getElementById("root")!
-).render(
-    <StrictMode>
-        <App />
-    </StrictMode>
+/**
+ * Điểm khởi chạy của ứng dụng React, tích hợp BrowserRouter và CartProvider toàn cục.
+ */
+createRoot(document.getElementById("root")!).render(
+	<StrictMode>
+		<BrowserRouter>
+			<CartProvider>
+				<App />
+			</CartProvider>
+		</BrowserRouter>
+	</StrictMode>,
 );

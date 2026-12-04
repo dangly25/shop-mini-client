@@ -1,0 +1,24 @@
+/* =========================================================
+    (DANH MỤC & SẢN PHẨM TƯƠNG TỰ)
+   ========================================================= */
+.category-page {
+	padding-top: 2rem;
+	padding-bottom: 4rem;
+}
+
+.category-link {
+	display: inline-block;
+	text-decoration: none;
+	transition: opacity 0.2s ease;
+}
+
+.category-link:hover {
+	opacity: 0.75;
+	text-decoration: underline;
+}
+
+.related-section {
+	margin-top: 3.5rem;
+	padding-top: 2.5rem;
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
