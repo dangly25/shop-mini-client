@@ -3,21 +3,23 @@ import { Link, useNavigate, useParams } from "react-router";
 import ProductList from "../components/product/ProductList";
 import type { Product } from "../Core/Models/products";
 import { ProductService } from "../Core/services/product.service";
+import { getErrorMessage } from "../Core/services/api";
 import { formatPrice } from "../Core/utils/format";
 import { useCart } from "../hooks/useCart";
 
 /**
- * Trang chi tiết sản phẩm: hiển thị thông tin sản phẩm, link danh mục,
- * bộ chọn số lượng và khu vực sản phẩm tương tự cùng danh mục.
+ * Trang chi tiết sản phẩm: lấy dữ liệu sản phẩm theo ID từ API,
+ * bắt lỗi 404 từ server và tải thêm tối đa 3 sản phẩm cùng danh mục.
  */
 export default function ProductDetailPage() {
 	const { id } = useParams();
 	const navigate = useNavigate();
 	const { add } = useCart();
 
-	const [product, setProduct] = useState<Product | undefined>(undefined);
+	const [product, setProduct] = useState<Product | null>(null);
 	const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
 	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState("");
 	const [quantity, setQuantity] = useState(1);
 	const [addedNotice, setAddedNotice] = useState(false);
 
@@ -25,26 +27,30 @@ export default function ProductDetailPage() {
 		setLoading(true);
 		setQuantity(1);
 		setAddedNotice(false);
+		setRelatedProducts([]);
 
-		ProductService.getProducts()
-			.then((allProducts) => {
-				const current = allProducts.find(
-					(item) => item.id === Number(id),
-				);
-				setProduct(current);
+		ProductService.getProductById(Number(id))
+			.then((p) => {
+				setProduct(p);
+				setError("");
 
-				if (current) {
-					const related = allProducts
-						.filter(
-							(item) =>
-								item.category === current.category &&
-								item.id !== current.id,
-						)
-						.slice(0, 3);
-					setRelatedProducts(related);
-				} else {
-					setRelatedProducts([]);
+				if (p.categoryId) {
+					ProductService.getProducts({
+						categoryId: p.categoryId,
+						limit: 4,
+					})
+						.then((res) => {
+							const filtered = res.items
+								.filter((item) => item.id !== p.id)
+								.slice(0, 3);
+							setRelatedProducts(filtered);
+						})
+						.catch(() => setRelatedProducts([]));
 				}
+			})
+			.catch((err) => {
+				setProduct(null);
+				setError(getErrorMessage(err));
 			})
 			.finally(() => setLoading(false));
 	}, [id]);
@@ -57,14 +63,13 @@ export default function ProductDetailPage() {
 		);
 	}
 
-	if (!product) {
+	if (error || !product) {
 		return (
 			<div className="container status-box">
 				<span className="status-icon">✿</span>
 				<h2>Không tìm thấy sản phẩm</h2>
-				<p>
-					Trang phục bạn đang tìm kiếm hiện không tồn tại hoặc đã
-					ngừng kinh doanh.
+				<p className="error-text">
+					{error || "Không tìm thấy sản phẩm"}
 				</p>
 				<Link
 					to="/"
@@ -77,7 +82,9 @@ export default function ProductDetailPage() {
 		);
 	}
 
-	const categoryUrl = `/category/${encodeURIComponent(product.category)}`;
+	const categoryUrl = product.categoryId
+		? `/?categoryId=${product.categoryId}`
+		: "/";
 
 	/**
 	 * Thêm sản phẩm vào giỏ hàng và hiển thị thông báo xác nhận nhanh.
@@ -98,7 +105,6 @@ export default function ProductDetailPage() {
 
 	return (
 		<div className="container detail-page">
-			{/* Thanh điều hướng Breadcrumb có link danh mục */}
 			<nav className="breadcrumb">
 				<Link to="/">Trang chủ</Link>
 				<span>/</span>
@@ -107,10 +113,15 @@ export default function ProductDetailPage() {
 				<strong>{product.name}</strong>
 			</nav>
 
-			{/* Khung chi tiết 2 cột */}
 			<div className="detail-card">
 				<div className="detail-media">
-					<img src={product.image} alt={product.name} />
+					<img
+						src={
+							product.image ||
+							"https://placehold.co/400x300?text=ShopMini"
+						}
+						alt={product.name}
+					/>
 					<span className="detail-badge">COSPLAY COLLECTION</span>
 				</div>
 
@@ -217,11 +228,10 @@ export default function ProductDetailPage() {
 				</div>
 			</div>
 
-			{/* Khu vực sản phẩm tương tự (tối đa 3 sản phẩm cùng danh mục) */}
 			{relatedProducts.length > 0 && (
 				<div className="related-section">
 					<ProductList
-						title="Sản phẩm tương tự"
+						title="Sản phẩm cùng danh mục"
 						items={relatedProducts}
 					/>
 				</div>

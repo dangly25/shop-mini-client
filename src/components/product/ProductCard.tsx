@@ -8,7 +8,7 @@ type Props = {
 };
 
 /**
- * Thẻ hiển thị thông tin tóm tắt của một sản phẩm, cho phép xem chi tiết và thêm trực tiếp vào giỏ hàng.
+ * Thẻ hiển thị thông tin tóm tắt của một sản phẩm, có ảnh dự phòng nếu API trả về chuỗi rỗng.
  */
 export default function ProductCard({ product }: Props) {
 	const { add } = useCart();
@@ -20,7 +20,14 @@ export default function ProductCard({ product }: Props) {
 				to={`/products/${product.id}`}
 				className="product-image-wrapper"
 			>
-				<img src={product.image} alt={product.name} loading="lazy" />
+				<img
+					src={
+						product.image ||
+						"https://placehold.co/400x300?text=ShopMini"
+					}
+					alt={product.name}
+					loading="lazy"
+				/>
 
 				<span className="product-image-label">COSPLAY COLLECTION</span>
 			</Link>

@@ -1,0 +1,45 @@
+/* =========================================================
+   GIAO DIỆN BỔ SUNG CHO LAB 7 (PHÂN TRANG, ĐẶT HÀNG, XÁC NHẬN)
+   ========================================================= */
+
+.loading-fade {
+	opacity: 0.55;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+.error-text {
+	color: #dc2626 !important;
+	font-weight: 500;
+}
+
+/* Thanh phân trang */
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1.25rem;
+	margin-top: 2.5rem;
+	padding-bottom: 1rem;
+}
+
+.pagination button {
+	padding: 0.55rem 1.15rem;
+	border-radius: 999px;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	background: #000000;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+	background: #18181b;
+	color: #ffffff;
+	border-color: #18181b;
+}
+
+.pagination button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}

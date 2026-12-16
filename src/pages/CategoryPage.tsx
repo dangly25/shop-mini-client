@@ -3,10 +3,11 @@ import { Link, useParams } from "react-router";
 import ProductList from "../components/product/ProductList";
 import type { Product } from "../Core/Models/products";
 import { ProductService } from "../Core/services/product.service";
+import { getErrorMessage } from "../Core/services/api";
 import { filterProducts } from "../Core/utils/product";
 
 /**
- * Trang hiển thị danh sách sản phẩm theo tên danh mục lấy từ tham số URL (/category/:name).
+ * Trang hiển thị danh sách sản phẩm theo tên danh mục từ tham số URL (/category/:name).
  */
 export default function CategoryPage() {
 	const { name } = useParams();
@@ -18,9 +19,12 @@ export default function CategoryPage() {
 
 	useEffect(() => {
 		setLoading(true);
-		ProductService.getProducts()
-			.then((data) => setProducts(data))
-			.catch((err: Error) => setError(err.message))
+		ProductService.getProducts({ limit: 50 })
+			.then((res) => {
+				setProducts(res.items);
+				setError("");
+			})
+			.catch((err) => setError(getErrorMessage(err)))
 			.finally(() => setLoading(false));
 	}, [categoryName]);
 

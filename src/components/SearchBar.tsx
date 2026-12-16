@@ -1,17 +1,17 @@
-import type { SortOrder } from "@/Core/interfaces";
+import type { Category, ProductSort } from "../Core/interfaces/api.interface";
 
 type Props = {
 	keyword: string;
-	category: string;
-	sort: SortOrder | "";
-	categories: string[];
+	categoryId: string;
+	sort: ProductSort;
+	categories: Category[];
 	onKeywordChange: (value: string) => void;
 	onCategoryChange: (value: string) => void;
-	onSortChange: (value: SortOrder | "") => void;
+	onSortChange: (value: ProductSort) => void;
 };
 
 /**
- * Thanh công cụ tìm kiếm theo từ khóa, lọc theo danh mục và sắp xếp sản phẩm theo giá.
+ * Thanh công cụ tìm kiếm theo từ khóa, chọn danh mục (theo ID) và sắp xếp theo chuẩn API.
  */
 export default function SearchBar(props: Props) {
 	return (
@@ -28,14 +28,14 @@ export default function SearchBar(props: Props) {
 			</div>
 
 			<select
-				value={props.category}
+				value={props.categoryId}
 				onChange={(e) => props.onCategoryChange(e.target.value)}
 			>
 				<option value="">Tất cả danh mục</option>
 
 				{props.categories.map((c) => (
-					<option key={c} value={c}>
-						{c}
+					<option key={c.id} value={c.id}>
+						{c.name}
 					</option>
 				))}
 			</select>
@@ -43,12 +43,12 @@ export default function SearchBar(props: Props) {
 			<select
 				value={props.sort}
 				onChange={(e) =>
-					props.onSortChange(e.target.value as SortOrder | "")
+					props.onSortChange(e.target.value as ProductSort)
 				}
 			>
-				<option value="">Sắp xếp mặc định</option>
-				<option value="asc">Giá: thấp đến cao</option>
-				<option value="desc">Giá: cao đến thấp</option>
+				<option value="newest">Mới nhất</option>
+				<option value="price_asc">Giá: thấp đến cao</option>
+				<option value="price_desc">Giá: cao đến thấp</option>
 			</select>
 		</div>
 	);

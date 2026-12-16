@@ -1,33 +1,36 @@
+import { api } from "./api";
 import type { Product } from "../Models/products";
+import type {
+	Category,
+	ProductPage,
+	ProductQuery,
+} from "../interfaces/api.interface";
 
 /**
- * Đường dẫn tới file JSON tĩnh trong thư mục public (đóng vai trò API giả ở Lab 4).
- */
-const DATA_URL = "/public/data/products.json";
-
-/**
- * Service chịu trách nhiệm giao tiếp và lấy dữ liệu sản phẩm từ nguồn dữ liệu.
+ * Service giao tiếp với các API liên quan đến sản phẩm và danh mục trên Express server.
  */
 export class ProductService {
 	/**
-	 * Gọi fetch để lấy toàn bộ danh sách sản phẩm từ file JSON.
-	 * fetch là hàm bất đồng bộ, kiểu trả về là Promise, cần async,await
+	 * Gọi API lấy danh sách sản phẩm có hỗ trợ lọc, sắp xếp và phân trang từ server.
 	 */
-	static async getProducts(): Promise<Product[]> {
-		const res = await fetch(DATA_URL);
-		if (!res.ok) {
-			throw new Error(
-				`không tải được danh sách sản phẩm (mã lỗi ${res.status})`,
-			);
-		}
-		return res.json() as Promise<Product[]>;
+	static async getProducts(query: ProductQuery = {}): Promise<ProductPage> {
+		const res = await api.get<ProductPage>("/products", { params: query });
+		return res.data;
 	}
 
 	/**
-	 * Tìm và trả về thông tin chi tiết một sản phẩm theo ID.
+	 * Gọi API lấy thông tin chi tiết một sản phẩm theo ID.
 	 */
-	static async getProductById(id: number): Promise<Product | undefined> {
-		const products = await this.getProducts();
-		return products.find((item) => item.id === id);
+	static async getProductById(id: number): Promise<Product> {
+		const res = await api.get<Product>(`/products/${id}`);
+		return res.data;
+	}
+
+	/**
+	 * Gọi API lấy toàn bộ danh sách danh mục từ MySQL.
+	 */
+	static async getCategories(): Promise<Category[]> {
+		const res = await api.get<Category[]>("/categories");
+		return res.data;
 	}
 }

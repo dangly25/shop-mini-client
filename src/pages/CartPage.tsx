@@ -3,7 +3,7 @@ import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../Core/utils/format";
 
 /**
- * Trang giỏ hàng: bố cục 2 cột gồm danh sách sản phẩm đã chọn và thẻ tóm tắt thanh toán.
+ * Trang giỏ hàng: bố cục 2 cột gồm danh sách sản phẩm đã chọn và thẻ tóm tắt dẫn sang trang thanh toán.
  */
 export default function CartPage() {
 	const { items, count, total, changeQuantity, remove, clear } = useCart();
@@ -44,7 +44,6 @@ export default function CartPage() {
 			</div>
 
 			<div className="cart-layout">
-				{/* Cột trái: Danh sách sản phẩm */}
 				<div className="cart-items-card">
 					{items.map(({ product, quantity }) => (
 						<div key={product.id} className="cart-row">
@@ -52,7 +51,13 @@ export default function CartPage() {
 								to={`/products/${product.id}`}
 								className="cart-thumb"
 							>
-								<img src={product.image} alt={product.name} />
+								<img
+									src={
+										product.image ||
+										"https://placehold.co/400x300?text=ShopMini"
+									}
+									alt={product.name}
+								/>
 							</Link>
 
 							<div className="cart-row-info">
@@ -109,7 +114,6 @@ export default function CartPage() {
 					))}
 				</div>
 
-				{/* Cột phải: Tóm tắt đơn hàng */}
 				<aside className="cart-summary-card">
 					<h3>Tóm tắt đơn hàng</h3>
 
@@ -130,13 +134,9 @@ export default function CartPage() {
 						<strong>{formatPrice(total)}</strong>
 					</div>
 
-					<button
-						type="button"
-						className="btn summary-checkout-btn"
-						disabled
-					>
-						Đặt hàng (Mở ở buổi 7)
-					</button>
+					<Link to="/checkout" className="btn summary-checkout-btn">
+						Đặt hàng
+					</Link>
 
 					<Link to="/" className="summary-continue-link">
 						← Tiếp tục chọn trang phục

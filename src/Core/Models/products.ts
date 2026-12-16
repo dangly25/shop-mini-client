@@ -1,6 +1,5 @@
-// import type { BaseIdentity } from "../BaseModel";
 /**
- * Định nghĩa kiểu dữ liệu cho một sản phẩm trong hệ thống.
+ * Định nghĩa kiểu dữ liệu cho một sản phẩm trả về từ API MySQL.
  */
 export type Product = {
 	id: number;
@@ -8,6 +7,7 @@ export type Product = {
 	price: number;
 	image: string;
 	category: string;
+	categoryId?: number;
 	stock: number;
 	description?: string;
 };
