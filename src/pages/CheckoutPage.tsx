@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { useCart } from "../hooks/useCart";
+import { useAuth } from "../hooks/useAuth";
 import { OrderService } from "../Core/services/order.service";
 import { getErrorMessage } from "../Core/services/api";
 import { formatPrice } from "../Core/utils/format";
@@ -18,10 +19,11 @@ type FormData = {
  */
 export default function CheckoutPage() {
 	const { items, count, total, clear } = useCart();
+	const { user } = useAuth();
 	const navigate = useNavigate();
 
 	const [form, setForm] = useState<FormData>({
-		customerName: "",
+		customerName: user?.fullName ?? "",
 		phone: "",
 		address: "",
 	});
@@ -31,27 +33,38 @@ export default function CheckoutPage() {
 
 	if (items.length === 0) {
 		return (
-			<div className="container status-box">
-				<span className="status-icon">♡</span>
-				<h2>Giỏ hàng đang trống</h2>
-				<p>
-					Vui lòng chọn ít nhất một trang phục trước khi tiến hành đặt
-					hàng.
-				</p>
-				<Link
-					to="/"
-					className="btn"
-					style={{ display: "inline-block", marginTop: "1rem" }}
-				>
-					← Tiếp tục mua sắm
-				</Link>
+			<div className="container checkout-page">
+				<div className="cart-empty-card">
+					<div className="cart-empty-icon" aria-hidden="true">
+						<svg
+							width="34"
+							height="34"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="1.6"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+						>
+							<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+							<path d="M3 6h18" />
+							<path d="M16 10a4 4 0 0 1-8 0" />
+						</svg>
+					</div>
+					<span className="section-eyebrow">CHECKOUT</span>
+					<h2>Giỏ hàng đang trống</h2>
+					<p>
+						Vui lòng chọn ít nhất một trang phục trước khi tiến hành
+						đặt hàng.
+					</p>
+					<Link to="/" className="btn cart-empty-btn">
+						← Tiếp tục mua sắm
+					</Link>
+				</div>
 			</div>
 		);
 	}
 
-	/**
-	 * Cập nhật giá trị từng trường nhập liệu trong form.
-	 */
 	const handleChange = (name: keyof FormData, value: string) => {
 		setForm((prev) => ({ ...prev, [name]: value }));
 		if (errors[name]) {
@@ -59,9 +72,6 @@ export default function CheckoutPage() {
 		}
 	};
 
-	/**
-	 * Kiểm tra dữ liệu hợp lệ ở phía client trước khi gửi request lên server.
-	 */
 	const validate = (): boolean => {
 		const e: Partial<FormData> = {};
 		if (form.customerName.trim().length < 2) {
@@ -79,9 +89,6 @@ export default function CheckoutPage() {
 		return Object.keys(e).length === 0;
 	};
 
-	/**
-	 * Xử lý sự kiện gửi form đặt hàng lên API POST /orders.
-	 */
 	const handleSubmit = async (e: FormEvent) => {
 		e.preventDefault();
 		if (!validate()) return;
@@ -111,13 +118,29 @@ export default function CheckoutPage() {
 
 	return (
 		<div className="container checkout-page">
-			<nav className="breadcrumb">
-				<Link to="/">Trang chủ</Link>
-				<span>/</span>
-				<Link to="/cart">Giỏ hàng</Link>
-				<span>/</span>
-				<strong>Đặt hàng</strong>
+			<nav className="cart-steps" aria-label="Tiến trình đặt hàng">
+				<Link to="/cart" className="cart-step is-done">
+					<span className="cart-step-num" aria-hidden="true">
+						✓
+					</span>
+					<span>Giỏ hàng</span>
+				</Link>
+				<span className="cart-step-line is-done" aria-hidden="true" />
+				<div className="cart-step is-active">
+					<span className="cart-step-num">2</span>
+					<span>Giao hàng</span>
+				</div>
+				<span className="cart-step-line" aria-hidden="true" />
+				<div className="cart-step">
+					<span className="cart-step-num">3</span>
+					<span>Hoàn tất</span>
+				</div>
 			</nav>
+
+			<div className="checkout-page-head">
+				<span className="section-eyebrow">SECURE CHECKOUT</span>
+				<h2 className="section-title">Xác nhận đặt hàng</h2>
+			</div>
 
 			<div className="checkout-layout">
 				<form
@@ -125,118 +148,239 @@ export default function CheckoutPage() {
 					onSubmit={handleSubmit}
 					noValidate
 				>
-					<span className="section-eyebrow">SHIPPING DETAILS</span>
-					<h2>Thông tin giao hàng</h2>
-
-					<div className="form-group">
-						<label htmlFor="customerName">
-							Họ và tên người nhận *
-						</label>
-						<input
-							id="customerName"
-							type="text"
-							placeholder="Ví dụ: Lê Minh Đăng"
-							value={form.customerName}
-							onChange={(e) =>
-								handleChange("customerName", e.target.value)
-							}
-						/>
-						{errors.customerName && (
-							<small className="field-error">
-								{errors.customerName}
-							</small>
-						)}
+					<div className="checkout-card-head">
+						<div>
+							<h3>Thông tin giao hàng</h3>
+							<p>
+								{user?.fullName
+									? `Đã điền sẵn tên từ tài khoản ${user.fullName}.`
+									: "Điền thông tin người nhận để shop liên hệ xác nhận đơn."}
+							</p>
+						</div>
+						<span className="checkout-head-icon" aria-hidden="true">
+							<svg
+								width="19"
+								height="19"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="1.9"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							>
+								<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+								<circle cx="12" cy="10" r="3" />
+							</svg>
+						</span>
 					</div>
 
-					<div className="form-group">
-						<label htmlFor="phone">Số điện thoại *</label>
-						<input
-							id="phone"
-							type="tel"
-							placeholder="Ví dụ: 0912345678"
-							value={form.phone}
-							onChange={(e) =>
-								handleChange("phone", e.target.value)
-							}
-						/>
-						{errors.phone && (
-							<small className="field-error">
-								{errors.phone}
-							</small>
+					<div className="checkout-card-body">
+						<div className="form-row-2">
+							<div className="form-group">
+								<label htmlFor="customerName">
+									Họ và tên người nhận{" "}
+									<span className="req-mark">*</span>
+								</label>
+								<input
+									id="customerName"
+									type="text"
+									autoComplete="name"
+									placeholder="Ví dụ: Lê Minh Đăng"
+									value={form.customerName}
+									className={
+										errors.customerName ? "is-invalid" : ""
+									}
+									aria-invalid={Boolean(errors.customerName)}
+									onChange={(e) =>
+										handleChange(
+											"customerName",
+											e.target.value,
+										)
+									}
+								/>
+								{errors.customerName && (
+									<small className="field-error">
+										{errors.customerName}
+									</small>
+								)}
+							</div>
+
+							<div className="form-group">
+								<label htmlFor="phone">
+									Số điện thoại{" "}
+									<span className="req-mark">*</span>
+								</label>
+								<input
+									id="phone"
+									type="tel"
+									inputMode="numeric"
+									autoComplete="tel"
+									placeholder="Ví dụ: 0912345678"
+									value={form.phone}
+									className={errors.phone ? "is-invalid" : ""}
+									aria-invalid={Boolean(errors.phone)}
+									onChange={(e) =>
+										handleChange("phone", e.target.value)
+									}
+								/>
+								{errors.phone && (
+									<small className="field-error">
+										{errors.phone}
+									</small>
+								)}
+							</div>
+						</div>
+
+						<div className="form-group">
+							<label htmlFor="address">
+								Địa chỉ nhận hàng{" "}
+								<span className="req-mark">*</span>
+							</label>
+							<textarea
+								id="address"
+								rows={3}
+								autoComplete="street-address"
+								placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."
+								value={form.address}
+								className={errors.address ? "is-invalid" : ""}
+								aria-invalid={Boolean(errors.address)}
+								onChange={(e) =>
+									handleChange("address", e.target.value)
+								}
+							/>
+							{errors.address && (
+								<small className="field-error">
+									{errors.address}
+								</small>
+							)}
+						</div>
+
+						<div className="checkout-payment-box">
+							<div className="payment-box-title">
+								<span
+									className="payment-radio-dot"
+									aria-hidden="true"
+								/>
+								<div>
+									<strong>
+										Thanh toán khi nhận hàng (COD)
+									</strong>
+									<p>
+										Bạn được kiểm tra trang phục & phụ kiện
+										trước khi thanh toán cho shipper.
+									</p>
+								</div>
+							</div>
+							<span className="payment-tag">Mặc định</span>
+						</div>
+
+						{serverError && (
+							<div className="server-error-box" role="alert">
+								<span aria-hidden="true">⚠</span>
+								<span>{serverError}</span>
+							</div>
 						)}
+
+						<button
+							className="btn summary-checkout-btn"
+							type="submit"
+							disabled={submitting}
+						>
+							{submitting
+								? "Đang xử lý đơn hàng..."
+								: `Xác nhận đặt hàng · ${formatPrice(total)}`}
+						</button>
+
+						<p className="checkout-submit-note">
+							Bằng việc đặt hàng, shop sẽ giữ sản phẩm và liên hệ
+							xác nhận trong giờ làm việc.
+						</p>
 					</div>
-
-					<div className="form-group">
-						<label htmlFor="address">Địa chỉ nhận hàng *</label>
-						<textarea
-							id="address"
-							rows={3}
-							placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."
-							value={form.address}
-							onChange={(e) =>
-								handleChange("address", e.target.value)
-							}
-						/>
-						{errors.address && (
-							<small className="field-error">
-								{errors.address}
-							</small>
-						)}
-					</div>
-
-					{serverError && (
-						<div className="server-error-box">{serverError}</div>
-					)}
-
-					<button
-						className="btn summary-checkout-btn"
-						type="submit"
-						disabled={submitting}
-					>
-						{submitting
-							? "Đang xử lý đơn hàng..."
-							: `Xác nhận đặt hàng · ${formatPrice(total)}`}
-					</button>
 				</form>
 
 				<aside className="cart-summary-card">
-					<h3>Đơn hàng của bạn ({count} món)</h3>
+					<div className="cart-summary-head">
+						<h3>Đơn hàng của bạn</h3>
+						<span>{count} món</span>
+					</div>
 
-					<div className="checkout-items-list">
-						{items.map(({ product, quantity }) => (
-							<div
-								key={product.id}
-								className="checkout-item-line"
-							>
-								<div>
-									<strong>{product.name}</strong>
-									<span className="checkout-item-qty">
-										{" "}
-										× {quantity}
+					<div className="cart-summary-body">
+						<div className="checkout-items-list">
+							{items.map(({ product, quantity }) => (
+								<div
+									key={product.id}
+									className="checkout-item-line"
+								>
+									<div className="checkout-item-thumb">
+										<img
+											src={
+												product.image ||
+												"https://placehold.co/400x300?text=ShopMini"
+											}
+											alt={product.name}
+										/>
+										<span className="checkout-item-badge">
+											{quantity}
+										</span>
+									</div>
+
+									<div className="checkout-item-info">
+										<strong>{product.name}</strong>
+										<span className="checkout-item-qty">
+											{formatPrice(product.price)} ×{" "}
+											{quantity}
+										</span>
+									</div>
+
+									<span className="checkout-item-price">
+										{formatPrice(product.price * quantity)}
 									</span>
 								</div>
-								<span>
-									{formatPrice(product.price * quantity)}
-								</span>
+							))}
+						</div>
+
+						<div className="checkout-summary-divider" />
+
+						<div className="summary-line">
+							<span>Tạm tính ({count} món)</span>
+							<strong>{formatPrice(total)}</strong>
+						</div>
+
+						<div className="summary-line">
+							<span>Phí giao hàng</span>
+							<span className="summary-free-pill">Miễn phí</span>
+						</div>
+
+						<div className="summary-line">
+							<span>Đóng gói chống nhăn</span>
+							<span className="summary-included">Đi kèm</span>
+						</div>
+
+						<div className="summary-total-box">
+							<div className="summary-total">
+								<span>Tổng thanh toán</span>
+								<strong>{formatPrice(total)}</strong>
 							</div>
-						))}
+							<small>Thanh toán trực tiếp khi nhận hàng</small>
+						</div>
+
+						<Link to="/cart" className="summary-continue-link">
+							← Quay lại chỉnh sửa giỏ hàng
+						</Link>
+
+						<ul className="summary-perks">
+							<li>
+								<span>✓</span> Kiểm tra trang phục trước khi
+								thanh toán
+							</li>
+							<li>
+								<span>✓</span> Hỗ trợ đổi size trong vòng 3 ngày
+							</li>
+							<li>
+								<span>✓</span> Đóng gói hộp chống nhăn giữ form
+							</li>
+						</ul>
 					</div>
-
-					<div className="summary-divider" />
-
-					<div className="summary-line">
-						<span>Phí giao hàng</span>
-						<span>Miễn phí</span>
-					</div>
-
-					<div className="summary-total">
-						<span>Tổng thanh toán</span>
-						<strong>{formatPrice(total)}</strong>
-					</div>
-
-					<Link to="/cart" className="summary-continue-link">
-						← Quay lại chỉnh sửa giỏ hàng
-					</Link>
 				</aside>
 			</div>
 		</div>

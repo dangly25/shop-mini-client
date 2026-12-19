@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router";
 import { CartProvider } from "./context/CartContext";
 import "./index.css";
 import App from "./App";
+import { AuthProvider } from "./context/AuthContext";
 
 /**
  * Điểm khởi chạy của ứng dụng React, tích hợp BrowserRouter và CartProvider toàn cục.
@@ -11,9 +12,11 @@ import App from "./App";
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
 		<BrowserRouter>
-			<CartProvider>
-				<App />
-			</CartProvider>
+			<AuthProvider>
+				<CartProvider>
+					<App />
+				</CartProvider>
+			</AuthProvider>
 		</BrowserRouter>
 	</StrictMode>,
 );
