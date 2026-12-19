@@ -41,6 +41,7 @@
   },
   "include": [
     "src",
-    "../shop-mini-server/src/modules"
+    "../shop-mini-server/src/modules",
+    "../shop-mini-server/src/utils/token.js"
   ]
 }

@@ -6,6 +6,15 @@ import type {
 	ProductQuery,
 } from "../interfaces/api.interface";
 
+export type ProductInput = {
+	name: string;
+	price: number;
+	stock: number;
+	categoryId: number;
+	image: string;
+	description: string;
+};
+
 /**
  * Service giao tiếp với các API liên quan đến sản phẩm và danh mục trên Express server.
  */
@@ -32,5 +41,31 @@ export class ProductService {
 	static async getCategories(): Promise<Category[]> {
 		const res = await api.get<Category[]>("/categories");
 		return res.data;
+	}
+
+	/**
+	 * Gọi API tạo sản phẩm mới (yêu cầu quyền admin).
+	 */
+	static async createProduct(input: ProductInput): Promise<Product> {
+		const res = await api.post<Product>("/products", input);
+		return res.data;
+	}
+
+	/**
+	 * Gọi API cập nhật thông tin sản phẩm theo ID (yêu cầu quyền admin).
+	 */
+	static async updateProduct(
+		id: number,
+		input: ProductInput,
+	): Promise<Product> {
+		const res = await api.put<Product>(`/products/${id}`, input);
+		return res.data;
+	}
+
+	/**
+	 * Gọi API xóa sản phẩm theo ID (yêu cầu quyền admin).
+	 */
+	static async deleteProduct(id: number): Promise<void> {
+		await api.delete(`/products/${id}`);
 	}
 }
