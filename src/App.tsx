@@ -4,6 +4,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import HomePage from "./pages/HomePage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import CategoryPage from "./pages/CategoryPage";
+import AdminCategoriesPage from "./pages/AdminCategoriesPage";
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import OrderSuccessPage from "./pages/OrderSuccessPage";
@@ -74,7 +75,14 @@ function App() {
 						</ProtectedRoute>
 					}
 				/>
-
+				<Route
+					path="admin/categories"
+					element={
+						<ProtectedRoute role="admin">
+							<AdminCategoriesPage />
+						</ProtectedRoute>
+					}
+				/>
 				<Route path="*" element={<NotFoundPage />} />
 			</Route>
 		</Routes>

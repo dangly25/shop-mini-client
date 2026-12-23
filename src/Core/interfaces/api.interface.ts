@@ -3,10 +3,11 @@ import type { Product } from "../Models/products";
 /**
  * Kiểu dữ liệu danh mục sản phẩm trả về từ API /categories.
  */
-export type Category = {
+export interface Category {
 	id: number;
 	name: string;
-};
+	productCount?: number;
+}
 
 /**
  * Các giá trị sắp xếp hợp lệ mà API /products hỗ trợ.

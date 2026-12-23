@@ -32,7 +32,8 @@ export default function Header() {
 					{user && <NavLink to="/my-orders">Đơn của tôi</NavLink>}
 					{user?.role === "admin" && (
 						<>
-							<NavLink to="/admin/products">Quản lý SP</NavLink>
+							<NavLink to="/admin/products">Quản lý sản phẩm</NavLink>
+							<NavLink to="/admin/categories">Quản lý danh mục</NavLink>
 							<NavLink to="/admin/orders">Quản lý đơn</NavLink>
 						</>
 					)}

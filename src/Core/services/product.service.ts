@@ -68,4 +68,22 @@ export class ProductService {
 	static async deleteProduct(id: number): Promise<void> {
 		await api.delete(`/products/${id}`);
 	}
+	/**
+	 * hàm upload ảnh
+	 * @param file 
+	 * @returns 
+	 */
+	static async uploadImage(file: File): Promise<string> {
+		const formData = new FormData();
+		formData.append("image", file);
+		const { data } = await api.post<{ imageUrl: string }>(
+			"/products/upload",
+			formData,
+			{
+				headers: { "Content-Type": "multipart/form-data" },
+			},
+		);
+		return data.imageUrl;
+	}
+
 }
